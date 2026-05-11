@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}ТО — {{ maintenance.machine.serial_number }} — Мой Силант{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-between align-center mb-2" style="flex-wrap:wrap;gap:.5rem;">
+  <div class="d-flex align-center gap-2">
+    <a href="{% url 'dashboard' %}?tab=maintenances" class="btn btn-outline btn-sm">← Назад</a>
+    <h1 style="color:var(--navy);font-size:1.3rem;">ТО машины {{ maintenance.machine.serial_number }}</h1>
+  </div>
+  {% if can_edit %}
+  <div class="d-flex gap-1">
+    <a href="{% url 'maintenance_edit' maintenance.pk %}" class="btn btn-primary btn-sm">✏️ Редактировать</a>
+    <a href="{% url 'maintenance_delete' maintenance.pk %}" class="btn btn-danger btn-sm">🗑 Удалить</a>
+  </div>
+  {% endif %}
+</div>
+
+<div class="card">
+  <div class="card-header card-header--icon">
+    <img src="{% static 'img/icons/factory_quality.png' %}" class="card-header-icon" alt="">
+    Данные технического обслуживания
+  </div>
+  <div class="card-body">
+    <div class="detail-grid">
+      <div class="detail-item">
+        <div class="label">Машина (Зав. №)</div>
+        <div class="value">
+          <a href="{% url 'machine_detail' maintenance.machine.pk %}">{{ maintenance.machine.serial_number }}</a>
+        </div>
+      </div>
+      <div class="detail-item">
+        <div class="label">Вид ТО</div>
+        <div class="value">{{ maintenance.maintenance_type.name }}</div>
+      </div>
+      <div class="detail-item">
+        <div class="label">Дата проведения ТО</div>
+        <div class="value">{{ maintenance.maintenance_date|date:"d.m.Y" }}</div>
+      </div>
+      <div class="detail-item">
+        <div class="label">Наработка, м/час</div>
+        <div class="value">{{ maintenance.operating_time }}</div>
+      </div>
+      <div class="detail-item">
+        <div class="label">№ заказ-наряда</div>
+        <div class="value">{{ maintenance.order_number }}</div>
+      </div>
+      <div class="detail-item">
+        <div class="label">Дата заказ-наряда</div>
+        <div class="value">{{ maintenance.order_date|date:"d.m.Y" }}</div>
+      </div>
+      <div class="detail-item">
+        <div class="label">Организация, проводившая ТО</div>
+        <div class="value">{{ maintenance.maintenance_company.name|default:"—" }}</div>
+      </div>
+      <div class="detail-item">
+        <div class="label">Сервисная компания</div>
+        <div class="value">{% if maintenance.service_company %}{{ maintenance.service_company.get_full_name|default:maintenance.service_company.username }}{% else %}—{% endif %}</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% if maintenance.maintenance_type.description or maintenance.maintenance_company.description %}
+<div class="card mt-2">
+  <div class="card-header">Описания из справочников</div>
+  <div class="card-body">
+    <div class="detail-grid">
+      {% if maintenance.maintenance_type.description %}
+      <div class="detail-item detail-description">
+        <div class="label">Вид ТО — описание</div>
+        <div class="value">{{ maintenance.maintenance_type.description }}</div>
+      </div>
+      {% endif %}
+      {% if maintenance.maintenance_company.description %}
+      <div class="detail-item detail-description">
+        <div class="label">Организация ТО — описание</div>
+        <div class="value">{{ maintenance.maintenance_company.description }}</div>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endif %}
+{% endblock %}

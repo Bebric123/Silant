@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% load allauth static %}
+{% block title %}Вход — Мой Силант{% endblock %}
+
+{% block content %}
+<div class="login-wrap">
+  <div class="login-card">
+    <div style="text-align:center;margin-bottom:1rem;">
+      <img src="{% static 'img/Logotype_accent_RGB_1.jpg' %}" alt="Силант" style="height:60px;width:auto;">
+    </div>
+    <h1>Вход в систему</h1>
+    <form method="post" action="{% url 'account_login' %}">
+      {% csrf_token %}
+      {% for field in form %}
+        <div class="form-group">
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          {% if field.errors %}
+            <ul class="errorlist">
+              {% for error in field.errors %}
+                <li>{{ error }}</li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        </div>
+      {% endfor %}
+      {% if form.non_field_errors %}
+        <div class="alert alert-danger mb-2">
+          {% for error in form.non_field_errors %}{{ error }}{% endfor %}
+        </div>
+      {% endif %}
+      <button type="submit" class="btn btn-primary w-100" style="margin-top:.5rem;">Войти</button>
+    </form>
+    <p class="text-muted mt-2" style="text-align:center;font-size:.82rem;">
+      Регистрация недоступна. Учётные данные выдаются администратором.
+    </p>
+  </div>
+</div>
+{% endblock %}

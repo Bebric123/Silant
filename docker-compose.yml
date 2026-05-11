@@ -1,0 +1,42 @@
+version: "3.9"
+
+services:
+  web:
+    build: .
+    container_name: silant_web
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    volumes:
+      - sqlite_data:/app/data
+      - media_data:/app/media
+    env_file:
+      - .env
+    command: >
+      sh -c "python manage.py migrate --noinput &&
+             python manage.py setup_initial_data &&
+             gunicorn silant.wsgi:application --bind 0.0.0.0:8000 --workers 2 --timeout 120"
+
+  # ── Optional: PostgreSQL backend ────────────────────────────────────────
+  # Uncomment the db service and set DB_ENGINE=postgresql in .env to use it.
+  #
+  # db:
+  #   image: postgres:16-alpine
+  #   container_name: silant_db
+  #   restart: unless-stopped
+  #   environment:
+  #     POSTGRES_DB: ${DB_NAME:-silant}
+  #     POSTGRES_USER: ${DB_USER:-silant}
+  #     POSTGRES_PASSWORD: ${DB_PASSWORD:-silant}
+  #   volumes:
+  #     - postgres_data:/var/lib/postgresql/data
+  #   healthcheck:
+  #     test: ["CMD-SHELL", "pg_isready -U silant"]
+  #     interval: 5s
+  #     timeout: 3s
+  #     retries: 5
+
+volumes:
+  sqlite_data:
+  media_data:
+  # postgres_data:

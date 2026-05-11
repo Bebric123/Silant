@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Рекламация — {{ complaint.machine.serial_number }} — Мой Силант{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-between align-center mb-2" style="flex-wrap:wrap;gap:.5rem;">
+  <div class="d-flex align-center gap-2">
+    <a href="{% url 'dashboard' %}?tab=complaints" class="btn btn-outline btn-sm">← Назад</a>
+    <h1 style="color:var(--navy);font-size:1.3rem;">Рекламация: машина {{ complaint.machine.serial_number }}</h1>
+  </div>
+  {% if can_edit %}
+  <div class="d-flex gap-1">
+    <a href="{% url 'complaint_edit' complaint.pk %}" class="btn btn-primary btn-sm">✏️ Редактировать</a>
+    <a href="{% url 'complaint_delete' complaint.pk %}" class="btn btn-danger btn-sm">🗑 Удалить</a>
+  </div>
+  {% endif %}
+</div>
+
+<div class="card">
+  <div class="card-header card-header--icon">
+    <img src="{% static 'img/icons/factory_warranty.png' %}" class="card-header-icon" alt="">
+    Данные рекламации
+  </div>
+  <div class="card-body">
+    <div class="detail-grid">
+      <div class="detail-item">
+        <div class="label">Машина (Зав. №)</div>
+        <div class="value">
+          <a href="{% url 'machine_detail' complaint.machine.pk %}">{{ complaint.machine.serial_number }}</a>
+        </div>
+      </div>
+      <div class="detail-item">
+        <div class="label">Дата отказа</div>
+        <div class="value">{{ complaint.failure_date|date:"d.m.Y" }}</div>
+      </div>
+      <div class="detail-item">
+        <div class="label">Наработка, м/час</div>
+        <div class="value">{{ complaint.operating_time }}</div>
+      </div>
+      <div class="detail-item">
+        <div class="label">Узел отказа</div>
+        <div class="value">{{ complaint.failure_node.name }}</div>
+      </div>
+      <div class="detail-item">
+        <div class="label">Способ восстановления</div>
+        <div class="value">{{ complaint.recovery_method.name }}</div>
+      </div>
+      <div class="detail-item">
+        <div class="label">Дата восстановления</div>
+        <div class="value">{{ complaint.recovery_date|date:"d.m.Y" }}</div>
+      </div>
+      <div class="detail-item">
+        <div class="label">Время простоя техники (дней)</div>
+        <div class="value"><span class="badge badge-red">{{ complaint.downtime }}</span></div>
+      </div>
+      <div class="detail-item">
+        <div class="label">Сервисная компания</div>
+        <div class="value">{% if complaint.service_company %}{{ complaint.service_company.get_full_name|default:complaint.service_company.username }}{% else %}—{% endif %}</div>
+      </div>
+      {% if complaint.spare_parts %}
+      <div class="detail-item detail-description">
+        <div class="label">Используемые запасные части</div>
+        <div class="value">{{ complaint.spare_parts }}</div>
+      </div>
+      {% endif %}
+      <div class="detail-item detail-description">
+        <div class="label">Описание отказа</div>
+        <div class="value">{{ complaint.failure_description }}</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% if complaint.failure_node.description or complaint.recovery_method.description %}
+<div class="card mt-2">
+  <div class="card-header">Описания из справочников</div>
+  <div class="card-body">
+    <div class="detail-grid">
+      {% if complaint.failure_node.description %}
+      <div class="detail-item detail-description">
+        <div class="label">Узел отказа — описание</div>
+        <div class="value">{{ complaint.failure_node.description }}</div>
+      </div>
+      {% endif %}
+      {% if complaint.recovery_method.description %}
+      <div class="detail-item detail-description">
+        <div class="label">Способ восстановления — описание</div>
+        <div class="value">{{ complaint.recovery_method.description }}</div>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endif %}
+{% endblock %}

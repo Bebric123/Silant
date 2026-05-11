@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Выход — Мой Силант{% endblock %}
+{% block content %}
+<div class="login-wrap">
+  <div class="login-card">
+    <h1>Выход из системы</h1>
+    <p style="text-align:center;margin-bottom:1.5rem;color:var(--gray);">Вы уверены, что хотите выйти?</p>
+    <form method="post">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-danger w-100">Выйти</button>
+    </form>
+    <div style="text-align:center;margin-top:1rem;">
+      <a href="{% url 'home' %}" class="btn btn-outline btn-sm">Отмена</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

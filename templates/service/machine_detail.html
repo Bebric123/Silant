@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Машина {{ machine.serial_number }} — Мой Силант{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-between align-center mb-2" style="flex-wrap:wrap;gap:.5rem;">
+  <div class="d-flex align-center gap-2">
+    <a href="{% url 'dashboard' %}?tab=machines" class="btn btn-outline btn-sm">← Назад</a>
+    <h1 style="color:var(--navy);font-size:1.3rem;">Машина: {{ machine.serial_number }}</h1>
+  </div>
+  {% if can_edit %}
+  <div class="d-flex gap-1">
+    <a href="{% url 'machine_edit' machine.pk %}" class="btn btn-primary btn-sm">✏️ Редактировать</a>
+    <a href="{% url 'machine_delete' machine.pk %}" class="btn btn-danger btn-sm">🗑 Удалить</a>
+  </div>
+  {% endif %}
+</div>
+
+<div class="card">
+  <div class="card-header card-header--icon">
+    <img src="{% static 'img/icons/tech_transmission.png' %}" class="card-header-icon" alt="">
+    Технические характеристики и комплектация
+  </div>
+  <div class="card-body">
+    <div class="detail-grid">
+      <div class="detail-item">
+        <div class="label">Зав. № машины</div>
+        <div class="value">{{ machine.serial_number }}</div>
+      </div>
+      <div class="detail-item">
+        <div class="label">Модель техники</div>
+        <div class="value">{{ machine.equipment_model.name }}</div>
+      </div>
+      <div class="detail-item">
+        <div class="label">Модель двигателя</div>
+        <div class="value">{{ machine.engine_model.name }}</div>
+      </div>
+      <div class="detail-item">
+        <div class="label">Зав. № двигателя</div>
+        <div class="value">{{ machine.engine_serial }}</div>
+      </div>
+      <div class="detail-item">
+        <div class="label">Модель трансмиссии</div>
+        <div class="value">{{ machine.transmission_model.name }}</div>
+      </div>
+      <div class="detail-item">
+        <div class="label">Зав. № трансмиссии</div>
+        <div class="value">{{ machine.transmission_serial }}</div>
+      </div>
+      <div class="detail-item">
+        <div class="label">Модель ведущего моста</div>
+        <div class="value">{{ machine.drive_axle_model.name }}</div>
+      </div>
+      <div class="detail-item">
+        <div class="label">Зав. № ведущего моста</div>
+        <div class="value">{{ machine.drive_axle_serial }}</div>
+      </div>
+      <div class="detail-item">
+        <div class="label">Модель управляемого моста</div>
+        <div class="value">{{ machine.steer_axle_model.name }}</div>
+      </div>
+      <div class="detail-item">
+        <div class="label">Зав. № управляемого моста</div>
+        <div class="value">{{ machine.steer_axle_serial }}</div>
+      </div>
+      <div class="detail-item">
+        <div class="label">Договор поставки №, дата</div>
+        <div class="value">{{ machine.supply_contract|default:"—" }}</div>
+      </div>
+      <div class="detail-item">
+        <div class="label">Дата отгрузки с завода</div>
+        <div class="value">{{ machine.shipment_date|date:"d.m.Y" }}</div>
+      </div>
+      <div class="detail-item">
+        <div class="label">Грузополучатель</div>
+        <div class="value">{{ machine.consignee }}</div>
+      </div>
+      <div class="detail-item">
+        <div class="label">Адрес поставки (эксплуатации)</div>
+        <div class="value">{{ machine.delivery_address }}</div>
+      </div>
+      <div class="detail-item">
+        <div class="label">Клиент</div>
+        <div class="value">{% if machine.client %}{{ machine.client.get_full_name|default:machine.client.username }}{% else %}—{% endif %}</div>
+      </div>
+      <div class="detail-item">
+        <div class="label">Сервисная компания</div>
+        <div class="value">{% if machine.service_company %}{{ machine.service_company.get_full_name|default:machine.service_company.username }}{% else %}—{% endif %}</div>
+      </div>
+      {% if machine.options %}
+      <div class="detail-item detail-description">
+        <div class="label">Комплектация (доп. опции)</div>
+        <div class="value">{{ machine.options }}</div>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{% if machine.equipment_model.description or machine.engine_model.description or machine.transmission_model.description or machine.drive_axle_model.description or machine.steer_axle_model.description %}
+<div class="card mt-2">
+  <div class="card-header card-header--icon">
+    <img src="{% static 'img/icons/factory_docs.png' %}" class="card-header-icon" alt="">
+    Описания из справочников
+  </div>
+  <div class="card-body">
+    <div class="detail-grid">
+      {% if machine.equipment_model.description %}
+      <div class="detail-item detail-description">
+        <div class="label">Модель техники — описание</div>
+        <div class="value">{{ machine.equipment_model.description }}</div>
+      </div>
+      {% endif %}
+      {% if machine.engine_model.description %}
+      <div class="detail-item detail-description">
+        <div class="label">Модель двигателя — описание</div>
+        <div class="value">{{ machine.engine_model.description }}</div>
+      </div>
+      {% endif %}
+      {% if machine.transmission_model.description %}
+      <div class="detail-item detail-description">
+        <div class="label">Модель трансмиссии — описание</div>
+        <div class="value">{{ machine.transmission_model.description }}</div>
+      </div>
+      {% endif %}
+      {% if machine.drive_axle_model.description %}
+      <div class="detail-item detail-description">
+        <div class="label">Модель ведущего моста — описание</div>
+        <div class="value">{{ machine.drive_axle_model.description }}</div>
+      </div>
+      {% endif %}
+      {% if machine.steer_axle_model.description %}
+      <div class="detail-item detail-description">
+        <div class="label">Модель управляемого моста — описание</div>
+        <div class="value">{{ machine.steer_axle_model.description }}</div>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endif %}
+{% endblock %}

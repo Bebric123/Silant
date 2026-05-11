@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} — Мой Силант{% endblock %}
+
+{% block content %}
+<div class="d-flex align-center gap-2 mb-2" style="flex-wrap:wrap;">
+  <a href="{% url 'directory_list' %}" class="btn btn-outline btn-sm">← Назад</a>
+  <h1 style="color:var(--navy);font-size:1.3rem;">{{ title }}</h1>
+</div>
+
+<div class="card" style="max-width:600px;">
+  <div class="card-header">{{ title }}</div>
+  <div class="card-body">
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {% include "service/_form_base.html" with form=form %}
+      <div class="form-actions">
+        {% if object %}
+          <a href="{% url 'directory_delete' object.pk %}" class="btn btn-danger btn-sm">Удалить</a>
+        {% endif %}
+        <a href="{% url 'directory_list' %}" class="btn btn-outline btn-sm">Отмена</a>
+        <button type="submit" class="btn btn-primary">💾 Сохранить</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,208 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Мой Силант — Электронная сервисная книжка{% endblock %}
+
+{% block content %}
+
+<!-- ── Hero ─────────────────────────────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-logo-wrap">
+    <img src="{% static 'img/Logotype_accent_RGB_2.jpg' %}" alt="Силант" class="hero-logo">
+  </div>
+  <h1>Электронная сервисная книжка «Мой Силант»</h1>
+  <p>Проверьте комплектацию и технические характеристики техники Силант по заводскому номеру.</p>
+</section>
+
+<!-- ── Search ────────────────────────────────────────────────────────────── -->
+<div class="search-card">
+  <h2>Поиск машины по заводскому номеру</h2>
+  <form class="search-form" method="get" action="{% url 'home' %}">
+    <input
+      type="text"
+      name="serial"
+      value="{{ serial }}"
+      placeholder="Введите заводской номер машины..."
+      autocomplete="off"
+    >
+    <button type="submit" class="btn btn-primary">Поиск</button>
+  </form>
+</div>
+
+{% if not_found %}
+  <div class="card mb-2">
+    <div class="card-body">
+      <div class="empty-state">
+        <div class="icon">⚠️</div>
+        <p>Данных о машине с заводским номером <strong>{{ serial }}</strong> нет в системе.</p>
+      </div>
+    </div>
+  </div>
+{% endif %}
+
+{% if machine %}
+  <div class="card mt-2 mb-2">
+    <div class="card-header">
+      Информация о комплектации и технических характеристиках машины
+      <span style="font-size:.85rem;opacity:.8;margin-left:.75rem;">Зав. № {{ machine.serial_number }}</span>
+    </div>
+    <div class="card-body">
+      <div class="detail-grid">
+        <div class="detail-item">
+          <div class="label">Зав. № машины</div>
+          <div class="value">{{ machine.serial_number }}</div>
+        </div>
+        <div class="detail-item">
+          <div class="label">Модель техники</div>
+          <div class="value">{{ machine.equipment_model.name }}</div>
+        </div>
+        <div class="detail-item">
+          <div class="label">Модель двигателя</div>
+          <div class="value">{{ machine.engine_model.name }}</div>
+        </div>
+        <div class="detail-item">
+          <div class="label">Зав. № двигателя</div>
+          <div class="value">{{ machine.engine_serial }}</div>
+        </div>
+        <div class="detail-item">
+          <div class="label">Модель трансмиссии</div>
+          <div class="value">{{ machine.transmission_model.name }}</div>
+        </div>
+        <div class="detail-item">
+          <div class="label">Зав. № трансмиссии</div>
+          <div class="value">{{ machine.transmission_serial }}</div>
+        </div>
+        <div class="detail-item">
+          <div class="label">Модель ведущего моста</div>
+          <div class="value">{{ machine.drive_axle_model.name }}</div>
+        </div>
+        <div class="detail-item">
+          <div class="label">Зав. № ведущего моста</div>
+          <div class="value">{{ machine.drive_axle_serial }}</div>
+        </div>
+        <div class="detail-item">
+          <div class="label">Модель управляемого моста</div>
+          <div class="value">{{ machine.steer_axle_model.name }}</div>
+        </div>
+        <div class="detail-item">
+          <div class="label">Зав. № управляемого моста</div>
+          <div class="value">{{ machine.steer_axle_serial }}</div>
+        </div>
+      </div>
+      {% if machine.equipment_model.description or machine.engine_model.description %}
+        <div class="detail-grid mt-2">
+          {% if machine.equipment_model.description %}
+          <div class="detail-item detail-description">
+            <div class="label">Описание модели техники</div>
+            <div class="value">{{ machine.equipment_model.description }}</div>
+          </div>
+          {% endif %}
+          {% if machine.engine_model.description %}
+          <div class="detail-item detail-description">
+            <div class="label">Описание модели двигателя</div>
+            <div class="value">{{ machine.engine_model.description }}</div>
+          </div>
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+{% endif %}
+
+{% if not serial and not machine %}
+  <div class="card mb-2">
+    <div class="card-body text-muted" style="text-align:center;padding:1.5rem;">
+      <p>Для просмотра полной информации о технике, включая историю обслуживания и рекламации,
+      необходимо <a href="{% url 'account_login' %}">войти в систему</a>.</p>
+    </div>
+  </div>
+{% endif %}
+
+<!-- ── Advantages ─────────────────────────────────────────────────────────── -->
+<section class="adv-section">
+  <h2 class="adv-section__title">Преимущества техники Силант</h2>
+  <div class="adv-grid">
+    <div class="adv-card">
+      <img src="{% static 'img/icons/exp_reliability.png' %}" alt="Надёжность" class="adv-icon">
+      <div class="adv-label">Надёжность</div>
+      <p>Проверенные решения для интенсивной эксплуатации</p>
+    </div>
+    <div class="adv-card">
+      <img src="{% static 'img/icons/exp_safety.png' %}" alt="Безопасность" class="adv-icon">
+      <div class="adv-label">Безопасность</div>
+      <p>Современные системы защиты оператора</p>
+    </div>
+    <div class="adv-card">
+      <img src="{% static 'img/icons/exp_compact.png' %}" alt="Компактность" class="adv-icon">
+      <div class="adv-label">Компактность</div>
+      <p>Оптимальные размеры для работы в ограниченном пространстве</p>
+    </div>
+    <div class="adv-card">
+      <img src="{% static 'img/icons/exp_control.png' %}" alt="Контроль" class="adv-icon">
+      <div class="adv-label">Контроль</div>
+      <p>Полная прозрачность истории обслуживания</p>
+    </div>
+    <div class="adv-card">
+      <img src="{% static 'img/icons/factory_warranty.png' %}" alt="Гарантия" class="adv-icon">
+      <div class="adv-label">Гарантия</div>
+      <p>Официальная заводская гарантия на технику</p>
+    </div>
+    <div class="adv-card">
+      <img src="{% static 'img/icons/factory_quality.png' %}" alt="Качество" class="adv-icon">
+      <div class="adv-label">Качество</div>
+      <p>Контроль на каждом этапе производства</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── Service features ───────────────────────────────────────────────────── -->
+<section class="adv-section adv-section--navy">
+  <h2 class="adv-section__title">Сервисная служба</h2>
+  <div class="adv-grid">
+    <div class="adv-card adv-card--dark">
+      <img src="{% static 'img/icons/svc_speed.png' %}" alt="Оперативность" class="adv-icon">
+      <div class="adv-label">Оперативность</div>
+      <p>Быстрое реагирование на обращения клиентов</p>
+    </div>
+    <div class="adv-card adv-card--dark">
+      <img src="{% static 'img/icons/svc_hotline.png' %}" alt="Горячая линия" class="adv-icon">
+      <div class="adv-label">Горячая линия</div>
+      <p>+7-8352-20-12-09 — поддержка 24/7</p>
+    </div>
+    <div class="adv-card adv-card--dark">
+      <img src="{% static 'img/icons/svc_centers.png' %}" alt="Сервисные центры" class="adv-icon">
+      <div class="adv-label">Сервисные центры</div>
+      <p>Авторизованные центры по всей России</p>
+    </div>
+    <div class="adv-card adv-card--dark">
+      <img src="{% static 'img/icons/svc_parts_available.png' %}" alt="Запчасти" class="adv-icon">
+      <div class="adv-label">Запчасти в наличии</div>
+      <p>Оригинальные запчасти всегда на складе</p>
+    </div>
+    <div class="adv-card adv-card--dark">
+      <img src="{% static 'img/icons/svc_specialist.png' %}" alt="Выезд специалиста" class="adv-icon">
+      <div class="adv-label">Выезд специалиста</div>
+      <p>Диагностика и ремонт на месте эксплуатации</p>
+    </div>
+    <div class="adv-card adv-card--dark">
+      <img src="{% static 'img/icons/svc_delivery.png' %}" alt="Доставка" class="adv-icon">
+      <div class="adv-label">Доставка</div>
+      <p>Доставка техники и запчастей по России</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ────────────────────────────────────────────────────────────────── -->
+<section class="cta-section">
+  <div class="cta-inner">
+    <div class="cta-logo">
+      <img src="{% static 'img/Logotype_accent_RGB_1.jpg' %}" alt="Силант">
+    </div>
+    <div class="cta-text">
+      <h3>Авторизованный доступ</h3>
+      <p>Войдите в систему для просмотра полной истории ТО и рекламаций вашей техники</p>
+    </div>
+    <a href="{% url 'account_login' %}" class="btn btn-primary">Войти в систему</a>
+  </div>
+</section>
+
+{% endblock %}

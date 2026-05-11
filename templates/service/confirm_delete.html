@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Подтверждение удаления — Мой Силант{% endblock %}
+
+{% block content %}
+<div class="login-wrap">
+  <div class="login-card" style="max-width:480px;">
+    <h1 style="color:var(--red);font-size:1.2rem;text-align:center;">Подтвердите удаление</h1>
+    <p style="text-align:center;margin:1rem 0;color:var(--text);">
+      Вы уверены, что хотите удалить:<br>
+      <strong>{{ object_name }}</strong>
+    </p>
+    <p class="text-muted" style="text-align:center;font-size:.85rem;margin-bottom:1.5rem;">
+      Это действие необратимо.
+    </p>
+    <form method="post">
+      {% csrf_token %}
+      <div class="d-flex gap-2" style="justify-content:center;">
+        <a href="{{ back_url }}" class="btn btn-outline">Отмена</a>
+        <button type="submit" class="btn btn-danger">Удалить</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

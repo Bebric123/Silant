@@ -1,0 +1,28 @@
+{% comment %}
+Shared form rendering macro — include with {% include "service/_form_base.html" with form=form %}
+{% endcomment %}
+{% for field in form %}
+  {% if not field.is_hidden %}
+  <div class="form-group">
+    <label for="{{ field.id_for_label }}" class="form-label">
+      {{ field.label }}{% if field.field.required %} <span class="text-red">*</span>{% endif %}
+    </label>
+    {{ field }}
+    {% if field.help_text %}
+      <small class="text-muted">{{ field.help_text }}</small>
+    {% endif %}
+    {% if field.errors %}
+      {% for error in field.errors %}
+        <div class="field-error">{{ error }}</div>
+      {% endfor %}
+    {% endif %}
+  </div>
+  {% else %}
+    {{ field }}
+  {% endif %}
+{% endfor %}
+{% if form.non_field_errors %}
+  <div class="alert alert-danger">
+    {% for error in form.non_field_errors %}{{ error }}{% endfor %}
+  </div>
+{% endif %}
